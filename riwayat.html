@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riwayat - SIPAPEJA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f4f4f4;
+    color: #222;
+}
+
+/* HEADER */
+.header {
+    background: #287d32;
+    color: white;
+    padding: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.header p {
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+/* JUDUL */
+.judul {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.judul h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.judul p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* TABEL */
+.konten {
+    margin: 10px 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    background: #287d32;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f8f1;
+}
+
+/* TOMBOL */
+.hapus {
+    display: block;
+    margin: 25px auto;
+    padding: 13px 30px;
+    background: #ffcc33;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.kembali {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background: #287d32;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SIPAPEJA</h1>
+    <p>Sistem Pakar Penyakit Jagung</p>
+</div>
+
+<div class="judul">
+    <h2>Riwayat Diagnosa</h2>
+    <p>Daftar riwayat pemeriksaan penyakit tanaman jagung.</p>
+</div>
+
+<div class="konten">
+
+    <table id="tabelRiwayat">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>Nama Penyakit</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+
+        <tbody id="isiRiwayat">
+            <tr>
+                <td>1</td>
+                <td>20 November 2026</td>
+                <td>Bercak Daun</td>
+                <td>Bercak pada bagian daun.</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>22 November 2026</td>
+                <td>Busuk Batang</td>
+                <td>Batang mengalami pembusukan.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<button class="hapus" onclick="hapusRiwayat()">
+    Hapus Semua Riwayat
+</button>
+
+<a href="index.html" class="kembali">
+    Kembali ke Beranda
+</a>
+
+<footer>
+    Aplikasi By Indri Afriana
+</footer>
+
+<script>
+function hapusRiwayat() {
+    if (confirm("Yakin ingin menghapus semua riwayat?")) {
+        document.getElementById("isiRiwayat").innerHTML = "";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Keterangan Penyakit - SIPAPEJA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* HEADER */
+        .header {
+            background-color: #287d32;
+            color: white;
+            padding: 30px 25px 20px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* CONTAINER */
+        .container {
+            padding: 20px 16px 40px;
+        }
+
+        /* JUDUL */
+        .judul {
+            text-align: center;
+            font-size: 28px;
+            color: #111;
+            margin-bottom: 20px;
+        }
+
+        /* SEARCH */
+        .search-box {
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 22px 17px;
+            border: none;
+            outline: none;
+            background-color: white;
+            font-size: 19px;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        /* KARTU PENYAKIT */
+        .daftar-penyakit {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .kartu {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background-color: white;
+            padding: 16px;
+            min-height: 145px;
+            border-radius: 20px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .kartu:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+
+        .kartu img {
+            width: 115px;
+            height: 115px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .informasi {
+            flex: 1;
+        }
+
+        .informasi h3 {
+            font-size: 23px;
+            color: #444;
+            margin-bottom: 7px;
+        }
+
+        .informasi p {
+            font-size: 17px;
+            color: #666;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        /* PESAN TIDAK DITEMUKAN */
+        .tidak-ditemukan {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 17px;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 480px) {
+
+            .header {
+                padding: 30px 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .judul {
+                font-size: 27px;
+            }
+
+            .search-box input {
+                font-size: 18px;
+            }
+
+            .kartu {
+                min-height: 145px;
+                padding: 16px;
+                gap: 15px;
+            }
+
+            .kartu img {
+                width: 113px;
+                height: 113px;
+            }
+
+            .informasi h3 {
+                font-size: 22px;
+            }
+
+            .informasi p {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>SIPAPEJA</h1>
+        <p>Sistem Pakar Penyakit Jagung</p>
+    </div>
+
+    <!-- KONTEN -->
+    <div class="container">
+
+        <!-- JUDUL -->
+        <h2 class="judul">Keterangan Penyakit</h2>
+
+        <!-- PENCARIAN -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="cariPenyakit"
+                placeholder="Cari penyakit..."
+                onkeyup="cariData()"
+            >
+        </div>
+
+        <!-- DAFTAR PENYAKIT -->
+        <div class="daftar-penyakit" id="daftarPenyakit">
+
+            <!-- PENYAKIT 1 -->
+            <div class="kartu" data-nama="bercak daun">
+                <img src="bercak-daun.jpg" alt="Bercak Daun">
+
+                <div class="informasi">
+                    <h3>Bercak Daun</h3>
+                    <p>Bercak coklat pada daun akibat jamur.</p>
+                </div>
+            </div>
+
+            <!-- PENYAKIT 2 -->
+            <div class="kartu" data-nama="busuk batang">
+                <img src="busuk-batang.jpg" alt="Busuk Batang">
+
+                <div class="informasi">
+                    <h3>Busuk Batang</h3>
+                    <p>Batang menjadi lunak dan membusuk.</p>
+                </div>
+            </div>
+
+            <!-- PENYAKIT 3 -->
+            <div class="kartu" data-nama="daun menguning">
+                <img src="daun-menguning.jpg" alt="Daun Menguning">
+
+                <div class="informasi">
+                    <h3>Daun Menguning</h3>
+                    <p>Daun kuning karena kekurangan nutrisi.</p>
+                </div>
+            </div>
+
+            <!-- PENYAKIT 4 -->
+            <div class="kartu" data-nama="tongkol berjamur">
+                <img src="tongkol-berjamur.jpg" alt="Tongkol Berjamur">
+
+                <div class="informasi">
+                    <h3>Tongkol Berjamur</h3>
+                    <p>Jamur menyerang tongkol jagung.</p>
+                </div>
+            </div>
+
+            <!-- PENYAKIT 5 -->
+            <div class="kartu" data-nama="akar membusuk">
+                <img src="akar-membusuk.jpg" alt="Akar Membusuk">
+
+                <div class="informasi">
+                    <h3>Akar Membusuk</h3>
+                    <p>Akar hitam dan tanaman mati.</p>
+                </div>
+            </div>
+
+            <!-- PENYAKIT 6 -->
+            <div class="kartu" data-nama="karat daun">
+                <img src="karat-daun.jpg" alt="Karat Daun">
+
+                <div class="informasi">
+                    <h3>Karat Daun</h3>
+                    <p>Bercak seperti karat pada daun.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- JIKA TIDAK DITEMUKAN -->
+        <div class="tidak-ditemukan" id="pesanKosong">
+            Penyakit yang Anda cari tidak ditemukan.
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT PENCARIAN -->
+    <script>
+
+        function cariData() {
+
+            let input = document.getElementById("cariPenyakit")
+                .value.toLowerCase();
+
+            let kartu = document.querySelectorAll(".kartu");
+
+            let jumlah = 0;
+
+            kartu.forEach(function(item) {
+
+                let nama = item.getAttribute("data-nama");
+
+                if (nama.includes(input)) {
+
+                    item.style.display = "flex";
+                    jumlah++;
+
+                } else {
+
+                    item.style.display = "none";
+
+                }
+
+            });
+
+            let pesan = document.getElementById("pesanKosong");
+
+            if (jumlah === 0) {
+
+                pesan.style.display = "block";
+
+            } else {
+
+                pesan.style.display = "none";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

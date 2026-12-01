@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPAPEJA - Sistem Pakar Penyakit Jagung</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #222;
+        }
+
+        /* HEADER */
+        .header {
+            background-color: #287d32;
+            color: white;
+            padding: 25px 22px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* KONTEN UTAMA */
+        .container {
+            padding: 16px;
+        }
+
+        /* KARTU SELAMAT DATANG */
+        .welcome-card {
+            background-color: #414141;
+            border-radius: 22px;
+            padding: 16px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 18px;
+        }
+
+        .welcome-card img {
+            width: 34%;
+            height: 195px;
+            object-fit: cover;
+        }
+
+        .welcome-text {
+            flex: 1;
+        }
+
+        .welcome-text h2 {
+            font-size: 25px;
+            color: #171717;
+            margin-bottom: 48px;
+        }
+
+        .welcome-text p {
+            color: #aaa;
+            font-size: 13px;
+            font-weight: bold;
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        /* MENU */
+        .menu {
+            display: flex;
+            align-items: center;
+            padding: 22px 25px;
+            min-height: 75px;
+            text-decoration: none;
+            color: #171717;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu:hover {
+            background-color: #fff9e2;
+        }
+
+        .menu.active {
+            background-color: #fff9e2;
+        }
+
+        .menu-icon {
+            width: 65px;
+            font-size: 30px;
+            color: #719b7a;
+            font-weight: bold;
+        }
+
+        .menu-title {
+            flex: 1;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .arrow {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 65px 10px 30px;
+            color: #888;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE HP */
+        @media screen and (max-width: 480px) {
+
+            .header h1 {
+                font-size: 34px;
+            }
+
+            .header p {
+                font-size: 15px;
+            }
+
+            .welcome-card {
+                gap: 12px;
+                padding: 14px;
+            }
+
+            .welcome-card img {
+                width: 34%;
+                height: 190px;
+            }
+
+            .welcome-text h2 {
+                font-size: 20px;
+                margin-bottom: 45px;
+            }
+
+            .welcome-text p {
+                font-size: 11px;
+                line-height: 1.5;
+            }
+
+            .menu {
+                padding: 22px 18px;
+            }
+
+            .menu-icon {
+                width: 60px;
+                font-size: 27px;
+            }
+
+            .menu-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>SIPAPEJA</h1>
+        <p>Sistem Pakar Penyakit Jagung</p>
+    </div>
+
+    <!-- KONTEN -->
+    <div class="container">
+
+        <!-- SELAMAT DATANG -->
+        <div class="welcome-card">
+
+            <img src="jagung.jpg" alt="Tanaman Jagung">
+
+            <div class="welcome-text">
+                <h2>Selamat Datang</h2>
+
+                <p>
+                    Jagung merupakan salah satu tanaman pangan
+                    penting di Indonesia yang berperan besar dalam
+                    mendukung ketahanan pangan nasional. Tanaman
+                    ini sering mengalami berbagai jenis penyakit
+                    seperti jamur, hama, dan bakteri yang dapat
+                    menurunkan kualitas serta hasil panen.
+
+                    Jika tidak ditangani dengan cepat, kerugian
+                    yang ditimbulkan dapat sangat besar bagi petani.
+                    Oleh karena itu, diperlukan sistem yang mampu
+                    membantu proses identifikasi penyakit secara
+                    cepat dan akurat.
+
+                    Aplikasi SIPAPEJA hadir sebagai sistem pakar
+                    berbasis Android yang membantu pengguna dalam
+                    mendiagnosa penyakit tanaman jagung berdasarkan
+                    gejala yang muncul. Dengan adanya aplikasi ini,
+                    petani dapat memperoleh informasi awal tanpa
+                    harus menunggu tenaga ahli pertanian secara
+                    langsung.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MENU BERANDA -->
+    <a class="menu active" onclick="pilihMenu('Beranda')">
+        <span class="menu-icon">◉</span>
+        <span class="menu-title">Beranda</span>
+        <span class="arrow">&gt;</span>
+    </a>
+
+    <!-- MENU DIAGNOSA -->
+    <a class="menu" href="diagnosa.html">
+        <span class="menu-icon">⌕</span>
+        <span class="menu-title">Diagnosa</span>
+        <span class="arrow">&gt;</span>
+    </a>
+
+    <!-- MENU RIWAYAT -->
+    <a class="menu" href="riwayat.html">
+        <span class="menu-icon">◷</span>
+        <span class="menu-title">Riwayat</span>
+        <span class="arrow">&gt;</span>
+    </a>
+
+    <!-- MENU KETERANGAN -->
+    <a class="menu" href="keterangan.html">
+        <span class="menu-icon">ⓘ</span>
+        <span class="menu-title">Keterangan</span>
+        <span class="arrow">&gt;</span>
+    </a>
+
+    <!-- MENU TENTANG -->
+    <a class="menu" href="tentang.html">
+        <span class="menu-icon">?</span>
+        <span class="menu-title">Tentang</span>
+        <span class="arrow">&gt;</span>
+    </a>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Aplikasi By Indri Afriana
+    </div>
+
+    <script>
+        function pilihMenu(nama) {
+
+            if (nama === "Beranda") {
+                alert("Anda berada di halaman Beranda SIPAPEJA");
+            }
+
+        }
+    </script>
+
+</body>
+</html>
